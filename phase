@@ -1,0 +1,29 @@
+import numpy as np
+
+z = np.array([1+0j, 0+1j, -1+0j, 0-1j])
+np.angle(z)         # -> array([ 0.     ,  1.5708,  3.1416, -1.5708])
+np.angle(z, deg=True)  # -> array([   0.,   90.,  180.,  -90.])
+# Forward to Fourier plane
+Fk = ft2(E_current)
+
+# Enforce measured amplitude in Fourier plane, keep the current phase
+phase_F = np.angle(Fk)                    # <-- np.angle here
+Fk_proj = measured_amp_Fourier * np.exp(1j * phase_F)
+
+# Back to image plane
+Ek = ift2(Fk_proj)
+
+# Enforce measured amplitude in image plane, keep the new phase
+phase_img = np.angle(Ek)                  # <-- np.angle here
+E_next = measured_amp_image * np.exp(1j * phase_img)
+E = A * np.exp(1j * phi)
+import matplotlib.pyplot as plt
+plt.imshow(np.angle(E_next), cmap='twilight'); plt.colorbar(); plt.title("Phase")
+phi = np.angle(E_next)
+phi_unwrapped = np.unwrap(np.unwrap(phi, axis=0), axis=1)  # display nicety
+E = b0 * np.exp(1j*0.0)            # zero-phase start
+for _ in range(300):
+    F = ft2(E)
+    F = b1 * np.exp(1j * np.angle(F))   # Fourier plane constraint
+    e = ift2(F)
+    E = b0 * np.exp(1j * np.angle(e))   # Image plane constraint
